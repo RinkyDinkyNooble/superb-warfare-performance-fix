@@ -1,70 +1,9 @@
-# Superb Warfare Performance Fix <span style="color:#e03e2d">(Unofficial Patch)</span>
+<p style="text-align:center"><a href="https://www.curseforge.com/minecraft/mc-mods/superb-warfare" rel="nofollow"><img src="https://img.shields.io/badge/Requires-Superb%20Warfare%200.8.9.2-e03e2d?style=for-the-badge&amp;labelColor=17170f" alt="Requires: Superb Warfare 0.8.9.2"></a> <img src="https://img.shields.io/badge/Forge-47%2B-5e5a24?style=for-the-badge&amp;labelColor=17170f" alt="Forge: 47+"> <img src="https://img.shields.io/badge/Install%20on-Client%20or%20Server-5e5a24?style=for-the-badge&amp;labelColor=17170f" alt="Install on: Client or Server"> <a href="https://github.com/RinkyDinkyNooble/superb-warfare-performance-fix" rel="nofollow"><img src="https://img.shields.io/badge/Source-GitHub-5e5a24?style=for-the-badge&amp;labelColor=17170f" alt="Source: GitHub"></a></p>
 
-A companion patch for [Superb Warfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.2 on Minecraft 1.20.1 (Forge). It removes <span style="color:#2dc26b"><strong>most of the time Superb Warfare spends working out what you are looking at</strong></span>, which grows with the number of mobs around you. <span style="color:#e03e2d"><strong>Superb Warfare itself is still required.</strong></span>
+<div style="background-color:#17170f;border:1px solid #3a3823;color:#efece0"><p style="background-color:#5e5a24;color:#efece0;font-size:13px"><strong>00 // BRIEFING</strong></p><p style="font-size:17px;color:#efece0"><em>Look at a horde without losing half your FPS.</em></p><p style="color:#efece0">An unofficial patch for <a style="color:#dccf8a" href="https://www.curseforge.com/minecraft/mc-mods/superb-warfare" rel="nofollow">Superb Warfare</a> that removes most of the time it spends working out what you are looking at. <span style="color:#ff5a6a"><strong>Superb Warfare itself is still required.</strong></span></p></div>
 
-***
+<table><tr><td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before2.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before2.png" alt="Looking over a horde of zombies without the patch, at 39 FPS" width="400"></a></td><td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After2.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After2.png" alt="Looking over the same horde with the patch, at 102 FPS" width="400"></a></td></tr><tr><td align="center"><strong><span style="color:#e03e2d">Before: 39 FPS</span></strong></td><td align="center"><strong><span style="color:#2dc26b">After: 102 FPS</span></strong></td></tr></table>
 
-## Requirements
+<div style="background-color:#17170f;border:1px solid #3a3823;color:#efece0"><p style="background-color:#5e5a24;color:#efece0;font-size:13px"><strong>01 // WHAT CHANGES</strong></p><p style="color:#efece0"><span style="color:#dccf8a"><strong>The bigger the horde, the bigger the gain.</strong></span> Superb Warfare checks every mob along your view for smoke grenades, and each check used to go through all the mobs around it.</p><p style="color:#efece0"><span style="color:#dccf8a"><strong>Aiming is faster too.</strong></span> Looking straight at one zombie in a crowd went from 50 to 103 FPS.</p><p style="color:#efece0"><span style="color:#dccf8a"><strong>Even with empty hands.</strong></span> The slowdown was there whether or not you held anything from Superb Warfare.</p><p style="color:#efece0"><span style="color:#dccf8a"><strong>Smoke still works.</strong></span> The check gives the same answers as before, so everything plays the same.</p><p style="color:#efece0"><span style="color:#dccf8a"><strong>Hide the ammo count.</strong></span> An option removes the overlay shown while you hold ammo or an ammo box. It is off by default.</p></div>
 
-<table>
-  <tr>
-    <th align="left">Requirement</th>
-    <th align="left">Version</th>
-  </tr>
-  <tr>
-    <td><strong>Minecraft</strong></td>
-    <td>1.20.1 (Forge)</td>
-  </tr>
-  <tr>
-    <td><strong>Superb Warfare</strong></td>
-    <td><a href="https://www.curseforge.com/minecraft/mc-mods/superb-warfare">0.8.9.2</a></td>
-  </tr>
-</table>
-
-***
-
-## Before And After
-
-### Looking over the horde: <span style="color:#e03e2d">39 FPS</span> to <span style="color:#2dc26b">102 FPS</span>
-
-<table>
-  <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before2.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before2.png" alt="Before, looking over the horde" width="400"></a></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After2.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After2.png" alt="After, looking over the horde" width="400"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><strong><span style="color:#e03e2d">Before</span></strong>: <strong>39 FPS</strong></td>
-    <td align="center"><strong><span style="color:#2dc26b">After</span></strong>: <strong>102 FPS</strong></td>
-  </tr>
-</table>
-
-### Looking at a zombie: <span style="color:#e03e2d">50 FPS</span> to <span style="color:#2dc26b">103 FPS</span>
-
-<table>
-  <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before1.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/Before1.png" alt="Before, aiming at a zombie" width="400"></a></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After1.png" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/superb-warfare-performance-fix/main/curseforge/images/After1.png" alt="After, aiming at a zombie" width="400"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><strong><span style="color:#e03e2d">Before</span></strong>: <strong>50 FPS</strong></td>
-    <td align="center"><strong><span style="color:#2dc26b">After</span></strong>: <strong>103 FPS</strong></td>
-  </tr>
-</table>
-
-***
-
-## Faster
-
-*   Every tick, whether or not you hold anything from Superb Warfare, it checks each mob along your view for a **smoke grenade cloud** nearby. Each check went through every mob within 8 blocks, so in a crowd the cost grew with the square of its size: <span style="color:#e03e2d"><strong>22% of the render thread</strong></span> in a 515-mob scene. The check now looks only at smoke clouds and <span style="color:#2dc26b"><strong>gives the same answers</strong></span>.
-
-## Option
-
-*   <code>hideAmmoCountOverlay</code> in <code>config/superbwarfareperformancefix-client.toml</code> hides the **ammo count overlay** shown while you hold ammo or an ammo box. <span style="color:#3598db"><strong>Off by default.</strong></span>
-
-Apart from that option, everything looks and plays the same.
-
-***
-
-## Credit
-
-This is an **unofficial patch**, not affiliated with Superb Warfare. [Superb Warfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) is made by Atsuishio, Roki27, Light_Quanta and other contributors.
+<div style="background-color:#17170f;border:1px solid #3a3823;color:#efece0"><p style="background-color:#5e5a24;color:#efece0;font-size:13px"><strong>02 // CREDIT</strong></p><p style="color:#efece0">Not affiliated with <a style="color:#dccf8a" href="https://www.curseforge.com/minecraft/mc-mods/superb-warfare" rel="nofollow">Superb Warfare</a>, which is made by Atsuishio, Roki27, Light_Quanta and other contributors.</p></div>
