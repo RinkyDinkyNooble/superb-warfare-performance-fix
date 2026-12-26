@@ -6,7 +6,7 @@ license="0BSD"
 modId="superbwarfareperformancefixverify"
 version="1.0.0"
 displayName="Superb Warfare Performance Fix Checks"
-description='''Dev-only, never shipped. /sbwfixverify compares the patched smoke check with the original on every entity in the level.'''
+description='''Dev-only, never shipped. /sbwfixverify compares the patched smoke check with the original on every entity in the level, /sbwfixflights drives vehicles with and without vehicle rules.'''
 
 [[dependencies.superbwarfareperformancefixverify]]
     modId="superbwarfareperformancefix"

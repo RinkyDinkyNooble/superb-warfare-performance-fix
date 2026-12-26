@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "superbwarfareperformancefix.refmap.json",
   "mixins": [
-    "SeekToolMixin"
+    "SeekToolMixin",
+    "VehicleEntityMixin"
   ],
   "client": [
     "PlayerRendererMixin",

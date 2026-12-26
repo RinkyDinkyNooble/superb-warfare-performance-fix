@@ -137,12 +137,24 @@ tasks.register('verifyThermal', JavaExec) {
     doFirst { workingDir.mkdirs() }
 }
 
-// A dev-only mod with the /sbwfixverify command (src/verify), for test servers. Never shipped.
+// Checks how the vehicle rules file is read, mistakes included, and that Superb Warfare's vehicle tick still has the
+// shape the rules were written for, in the dev and production jars.
+tasks.register('verifyRules', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    classpath = sourceSets.verify.runtimeClasspath
+    mainClass = 'com.rinkynooble.superbwarfareperformancefix.verify.RuleCheck'
+    workingDir = layout.buildDirectory.dir('verify').get().asFile
+    systemProperty 'sbwfix.productionJar', file("libs/superbwarfare-${superbwarfare_version}.jar").absolutePath
+    doFirst { workingDir.mkdirs() }
+}
+
+// A dev-only mod with the /sbwfixverify and /sbwfixflights commands (src/verify), for test servers. Never shipped.
 tasks.register('verifyJar', Jar) {
     archiveClassifier = 'verify'
     from sourceSets.verify.output
     exclude 'com/rinkynooble/superbwarfareperformancefix/verify/SmokeCheck*',
-            'com/rinkynooble/superbwarfareperformancefix/verify/ThermalCheck*', '*.refmap.json'
+            'com/rinkynooble/superbwarfareperformancefix/verify/ThermalCheck*',
+            'com/rinkynooble/superbwarfareperformancefix/verify/RuleCheck*', '*.refmap.json'
     finalizedBy 'reobfVerifyJar'
 }
 

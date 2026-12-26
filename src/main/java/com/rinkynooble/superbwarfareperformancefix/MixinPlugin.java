@@ -23,8 +23,9 @@ import java.util.Set;
  * <p>Every injector is optional ({@code defaultRequire: 0}), so a Superb Warfare version with different code still
  * loads and the change simply does nothing. To tell the two apart, this checks the patched class for calls to each
  * of the mixin's handler methods. The smoke patch is also skipped when the smoke check has changed (see
- * {@link SmokeCheckShape}), and the thermal arm patch without playerAnimator or when Superb Warfare's thermal arm has
- * changed (see {@link ThermalArmShape}).
+ * {@link SmokeCheckShape}), the thermal arm patch without playerAnimator or when Superb Warfare's thermal arm has
+ * changed (see {@link ThermalArmShape}), and the vehicle rules when a vehicle's tick has changed (see
+ * {@link VehicleTickShape}).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     private static final Logger LOGGER = LogManager.getLogger("Superb Warfare Performance Fix");
@@ -54,7 +55,23 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (targetClassName.equals(ThermalArmShape.PLAYER_RENDERER)) {
             return thermalArmNeedsFix();
         }
+        if (targetClassName.equals(VehicleTickShape.VEHICLE_ENTITY)) {
+            return vehicleTickUnchanged(targetClassName);
+        }
         return true;
+    }
+
+    private static boolean vehicleTickUnchanged(String targetClassName) {
+        try {
+            ClassNode vehicleEntity = MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
+            if (VehicleTickShape.matches(vehicleEntity)) {
+                return true;
+            }
+            LOGGER.warn("Not patching VehicleEntity: this Superb Warfare version changed how vehicles move, so vehicle rules do nothing.");
+        } catch (Exception e) {
+            LOGGER.warn("Not patching VehicleEntity: couldn't read it ({}), so vehicle rules do nothing.", e.toString());
+        }
+        return false;
     }
 
     private static boolean thermalArmNeedsFix() {

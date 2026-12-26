@@ -1,0 +1,29 @@
+# Vehicle rules: where Superb Warfare's vehicles can't fly, or don't work at all.
+# There are none until you write one. The server's file counts, players get it when they join.
+# Saving this file is enough while the game runs, /reload works too. A rule with a mistake is skipped, and the log
+# says which one and why.
+#
+# A rule:
+#
+#   [[rule]]
+#   vehicles = ["planes", "helicopters", "airships"]
+#   dimensions = ["minecraft:the_end"]
+#   off = ["flight"]
+#   message = "There is no air here to fly in."
+#
+# vehicles     Kinds: planes, helicopters, airships, drones, tanks, apcs, aa, cars, boats, artillery, defenses, special,
+#              and flying for everything that flies. Also ids ("superbwarfare:ah_6"), entity tags ("#pack:gunships")
+#              and "*" for all of them. Addons' vehicles have kinds too.
+# dimensions   Ids, dimension type tags ("#pack:airless") and "*".
+# biomes       Ids ("minecraft:deep_dark"), biome tags ("#minecraft:is_ocean") and "*".
+#              A rule needs dimensions, biomes or both. With both, both have to match.
+# off          "flight": it can't take off or stay up. It can still be boarded, rolled on its wheels and picked up.
+#              "operation": its engine does nothing at all, on the ground and on water too.
+# message      What the driver is told, as text or a lang key (%s is the vehicle's name). Leave it out for the default.
+#
+# A "!" leaves something out of a list, so everything except some things is:
+#
+#   [[rule]]
+#   vehicles = ["flying", "!superbwarfare:drone"]
+#   dimensions = ["*", "!minecraft:overworld", "!minecraft:the_nether"]
+#   off = ["flight"]

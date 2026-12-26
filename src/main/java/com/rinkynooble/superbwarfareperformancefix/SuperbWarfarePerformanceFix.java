@@ -1,6 +1,7 @@
 package com.rinkynooble.superbwarfareperformancefix;
 
 import com.rinkynooble.superbwarfareperformancefix.client.PlayerAnimatorCompat;
+import com.rinkynooble.superbwarfareperformancefix.rules.RuleFile;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -15,6 +16,7 @@ public class SuperbWarfarePerformanceFix {
 
     public SuperbWarfarePerformanceFix() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        RuleFile.register();
         // Client setup never fires on a dedicated server.
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onClientSetup);
     }

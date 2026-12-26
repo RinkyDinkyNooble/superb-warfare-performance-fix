@@ -27,9 +27,66 @@ Looking at a zombie: **50 FPS** before, **103 FPS** after.
 
 - `hideAmmoCountOverlay` in `config/superbwarfareperformancefix-client.toml` hides the ammo count overlay shown while you hold ammo or an ammo box. Off by default.
 
-Apart from that option and the two fixes, everything looks and plays the same.
+## Vehicle Rules
 
-The log has one line for each patched class, saying how many changes applied. If a Superb Warfare version changes the smoke check or the thermal arm, the patch leaves that part alone and says so in the log. Without playerAnimator, the log says the thermal arm needs no fix.
+For modpacks and servers: rules that say which vehicles can't fly, or don't run at all, in which dimensions and biomes. There are none by default, and then vehicles behave exactly as they do without this mod.
+
+The rules are in `config/superbwarfareperformancefix-vehicle-rules.toml`, which is made with a short explanation in it when a world is first opened. A pack ships the file in its `config` folder, and it counts for every world, old ones too. Saving it is enough while the game runs; `/reload` works too.
+
+No plane, helicopter or airship flies on the Moon. Tanks and cars drive there as always:
+
+```toml
+[[rule]]
+vehicles = ["planes", "helicopters", "airships"]
+dimensions = ["ad_astra:moon"]
+off = ["flight"]
+message = "There is no air on the Moon to fly in."
+```
+
+Nothing that flies does so anywhere except in the Overworld and the Nether, but drones always do:
+
+```toml
+[[rule]]
+vehicles = ["flying", "!superbwarfare:drone"]
+dimensions = ["*", "!minecraft:overworld", "!minecraft:the_nether"]
+off = ["flight"]
+```
+
+Cars and boats don't run in the Overworld's deserts and badlands:
+
+```toml
+[[rule]]
+vehicles = ["cars", "boats"]
+dimensions = ["minecraft:overworld"]
+biomes = ["minecraft:desert", "#minecraft:is_badlands"]
+off = ["operation"]
+```
+
+| Setting | What it takes |
+|---|---|
+| `vehicles` | Kinds: `planes`, `helicopters`, `airships`, `drones`, `tanks`, `apcs`, `aa`, `cars`, `boats`, `artillery`, `defenses`, `special`, and `flying` for everything that flies. Entity ids (`superbwarfare:ah_6`), entity tags (`#namespace:name`) and `*` for all of them. The kinds come from the type and engine in each vehicle's own Superb Warfare data, so addons' vehicles have them too. |
+| `dimensions` | Dimension ids, tags of dimension types (`#namespace:name`) and `*`. |
+| `biomes` | Biome ids, biome tags and `*`. A rule needs `dimensions`, `biomes` or both; with both, both have to match. |
+| `off` | `flight`: the vehicle can't take off or stay up. It can still be boarded and picked up, and a plane still rolls on its wheels. `operation`: the engine does nothing at all, on the ground and on water too. |
+| `message` | What the driver is told, as text or as a lang key; `%s` is the vehicle's name. Without it, "AH-6 can't fly here." |
+
+A `!` leaves something out of a list. A list with only `!` entries is a mistake, so that a rule never covers everything by accident: "everything except" starts with `*`. When several rules match, everything they turn off is off.
+
+A rule with a mistake is skipped, and the log names its line and what is wrong with it. The other rules still work. An id or a tag that doesn't exist only gets a warning, since a pack may name dimensions of a mod that isn't installed.
+
+What happens to a vehicle:
+
+- **On the ground** an aircraft just doesn't take off. The driver is told why above the hotbar, once for each time they try.
+- **In the air**, when it crosses into such a place or is loaded there, it keeps its power for 5 seconds while the pilot is warned, then loses it over 5 more. After that a plane or a helicopter can still be steered but always sinks, slowly enough to land unhurt unless the pilot dives; an airship or a drone just sinks. Leaving the place in time costs nothing; later the power comes back as slowly as it went. An autopilot (loitering) is turned off.
+- **A car, tank or boat** that drives into a place where it doesn't run gets 10 seconds to turn back before it loses its power, over 5 more. It can be towed out.
+- It makes no difference who drives: players, mobs, nobody, or a player with a drone's monitor. A vehicle on a tow rope is still pulled.
+- Weapons aren't affected.
+
+The server moves the vehicles, so its rules count and its file is the one that matters. It sends them to every player who has this mod, when they join and when they change. With the mod on the server only, the rules work the same, and players without it see the messages in English; their game may show a held back vehicle twitch a little, since it doesn't know about the rule. With the mod on the client only, the file does nothing on servers.
+
+Apart from the option, the two fixes and the rules you write, everything looks and plays the same.
+
+The log has one line for each patched class, saying how many changes applied. If a Superb Warfare version changes the smoke check, the thermal arm or how vehicles move, the patch leaves that part alone and says so in the log. Without playerAnimator, the log says the thermal arm needs no fix.
 
 ## Building
 
@@ -38,7 +95,8 @@ Put Superb Warfare 0.8.9.2 (`superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar` f
 - `gradlew build` makes the mod in `build/libs/`.
 - `gradlew verifySmoke` checks that the smoke check gives the same results before and after the patch, on generated worlds, and that Superb Warfare's smoke check is still the one the patch was written for.
 - `gradlew verifyThermal` checks that Superb Warfare's thermal arm is still the one the patch was written for, in the dev and production jars. After `gradlew runData` it also checks, in the `PlayerRenderer` that Mixin exported with every mod's mixins applied, that the patch marks the model right after the arm is drawn and before Superb Warfare's thermal callback. `runData` opens no window; it needs the dev-mapped Superb Warfare and playerAnimator jars (from ForgeGradle's cache, `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`, after a build) and Kotlin for Forge 4.12.0 in `run/mods/`.
-- `gradlew verifyJar` makes a dev-only mod with `/sbwfixverify`, which compares the patched and original smoke check on every entity in a running world. Never shipped.
+- `gradlew verifyRules` checks how the rules file is read, with some twenty kinds of mistakes, and that a vehicle's tick in Superb Warfare is still the one the rules were written for, in the dev and production jars.
+- `gradlew verifyJar` makes a dev-only mod with `/sbwfixverify`, which compares the patched and original smoke check on every entity in a running world, and `/sbwfixflights`, which drives real vehicles of every kind: `rules` under vehicle rules, comparing what happens with what should, and `trace` without any, writing down every tick to compare two versions digit for digit. Both need a flat world, `rules` also a flat dimension `sbwfix:moon`. Never shipped.
 
 ### Credit
 

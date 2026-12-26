@@ -12,8 +12,11 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.data.loading.DatagenModLoader;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +24,7 @@ import java.util.List;
 /**
  * Dev-only mod (gradlew verifyJar), never shipped. /sbwfixverify runs Superb Warfare's smoke check, patched, on every
  * entity in the level, and compares each answer with the original query: every entity within 8 blocks, kept only if
- * it is a smoke cloud.
+ * it is a smoke cloud. /sbwfixflights drives vehicles with and without vehicle rules (RuleFlights).
  */
 @Mod(VerifyMod.MODID)
 public class VerifyMod {
@@ -30,6 +33,7 @@ public class VerifyMod {
 
     public VerifyMod() throws ClassNotFoundException {
         MinecraftForge.EVENT_BUS.addListener(VerifyMod::onRegisterCommands);
+        MinecraftForge.EVENT_BUS.addListener(VerifyMod::onServerTick);
         if (DatagenModLoader.isRunningDataGen()) {
             // gradlew runData: loading PlayerRenderer applies every mod's mixins to it, and Mixin exports the result
             // for gradlew verifyThermal.
@@ -41,6 +45,29 @@ public class VerifyMod {
         event.getDispatcher().register(Commands.literal("sbwfixverify")
                 .requires(source -> source.hasPermission(2))
                 .executes(VerifyMod::run));
+        event.getDispatcher().register(Commands.literal("sbwfixflights")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("cost").executes(context -> {
+                    RuleFlights.cost(context.getSource().getServer());
+                    return 1;
+                }))
+                .then(Commands.literal("trace").executes(context -> flights(context, "trace")))
+                .then(Commands.literal("rules").executes(context -> flights(context, "rules"))));
+    }
+
+    private static int flights(CommandContext<CommandSourceStack> context, String mode) {
+        try {
+            RuleFlights.start(context.getSource().getServer(), mode);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return 1;
+    }
+
+    private static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.START) {
+            RuleFlights.tick();
+        }
     }
 
     private static int run(CommandContext<CommandSourceStack> context) {

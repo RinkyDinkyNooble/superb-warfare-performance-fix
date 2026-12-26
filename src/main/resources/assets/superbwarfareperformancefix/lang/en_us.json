@@ -1,0 +1,5 @@
+{
+  "superbwarfareperformancefix.rules.no_flight": "%s can't fly here.",
+  "superbwarfareperformancefix.rules.no_operation": "%s doesn't run here.",
+  "superbwarfareperformancefix.rules.losing_power": "Losing power!"
+}

@@ -1,3 +1,10 @@
+## 1.2.0 (2026-12-25)
+
+- Added: vehicle rules for modpacks and servers. A rule says which vehicles can't fly, or don't run at all, in which dimensions and biomes: all planes on the Moon, everything that flies outside the Overworld, cars in deserts. Vehicles can be named one by one, by tag or by kind (planes, helicopters, airships, drones, tanks, boats and so on), addons' vehicles included.
+- An aircraft that flies into such a place isn't dropped: its pilot is warned, then the power fades and it glides or sinks to the ground. Drivers are told why, in the pack's own words if it has some.
+- There are no rules by default, and then nothing changes. They go in **config/superbwarfareperformancefix-vehicle-rules.toml**, which explains how to write them.
+- The rules count on the server. Players without this mod can join, but vehicles that are held back move more smoothly for players who have it.
+
 ## 1.1.1 (2026-11-15)
 
 - Fixed: with a shader pack and Embeddium, stray spikes and stretched stripes, often stuck near the crosshair, no longer appear around Superb Warfare's speed boats and a few other vehicles (A-10, AC-130, BMP-2, FH-77, Kirov). Client only; nothing changes without a shader pack.
