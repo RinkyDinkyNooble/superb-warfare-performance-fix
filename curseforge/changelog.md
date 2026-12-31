@@ -1,3 +1,7 @@
+## 1.2.1 (2026-12-30)
+
+- Fixed: with a shader pack, a small second parachute no longer hangs beside the crosshair in first person. The same goes for a small copy of the red or green box shown while you hold a crowbar at a vehicle container. Client only; nothing changes without a shader pack.
+
 ## 1.2.0 (2026-12-25)
 
 - Added: vehicle rules for modpacks and servers. A rule says which vehicles can't fly, or don't run at all, in which dimensions and biomes: all planes on the Moon, everything that flies outside the Overworld, cars in deserts. Vehicles can be named one by one, by tag or by kind (planes, helicopters, airships, drones, tanks, boats and so on), addons' vehicles included.

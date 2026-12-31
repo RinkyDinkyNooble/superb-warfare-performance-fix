@@ -10,6 +10,8 @@
     "VehicleEntityMixin"
   ],
   "client": [
+    "ContainerBlockPreviewMixin",
+    "ParachuteRendererMixin",
     "PlayerRendererMixin",
     "SodiumBakedChunkWriterMixin"
   ],
